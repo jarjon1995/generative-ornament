@@ -105,3 +105,22 @@ scope here. No claim of priority for any count — the algorithm itself is
 published (Gerdes; the Chedworth Villa paper, 10.1080/17513470903311644), the
 closed forms above I could not find stated anywhere, and absence in two searches
 is weak evidence.
+
+
+## What the weaving literature already knows (read 4 Dec)
+
+The mirror symmetry this repository measures is not new to weavers. The working
+rule is stated directly: *an S-threaded tablet turned forward is identical to a
+Z-threaded tablet turned backward* (stringpage.com, "structures of tablet
+weaving"), and a worked construction exists for 3/1 broken twill: an all-S
+pack and an alternately S/Z pack with the turning direction inverted on the Z
+cards give "identical bands, both pattern-wise and structurally"
+(guntram.co.za, S/Z Threaded Twill). My contribution is the count and the
+negative result -- after interlace (which thread lies on top) is read from the
+cord twist, **exactly two** turning paths remain per band, that global mirror
+and nothing else -- not the equivalence.
+
+The same source enumerates a different object: 31 structures for four-hole
+tablets "once duplicates, mirror images and shifts are eliminated". Those 31
+are setup-and-structure classes; my factor of 2 is over turn sequences with a
+fixed threading. They are not the same count and should not be compared.

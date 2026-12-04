@@ -147,3 +147,49 @@ uses colour changes in the background achieved "beyond the simple dynamics of
 tablet turning". My model has one shared turning sequence and a fixed threading;
 the most complex known bands have neither. The mirror theorem is about group-turned
 bands, which is where my counts live.
+
+## 4 Dec, second pass: the literature already states the equivalence, and my count is not in it
+
+Searched specifically for the open question "is my 2^(W+2)+2^H-4 stated
+anywhere, and is the mirror statement known". Result, read at source.
+
+(1) THE GLOBAL MIRROR IS A DRAFTING RULE, NOT A FINDING. The practitioner
+literature states the identity my lower-bound construction depends on, in plain
+operational words: "an S-threaded tablet turned forward is identical to a
+Z-threaded tablet turned backward and vice versa" (stringpage.com
+assets/other/structures.pdf), and Guntram's S/Z twill article builds the case
+end to end: all-S-threaded band A versus alternately S/Z-threaded band E, with
+the turning sequence inverted on the Z cards, "no changes in the design are
+necessary; all long floats can remain exactly where they are ... the two
+examples will result in identical bands, both pattern-wise and structurally"
+(guntram.co.za/tabletweaving/docs/sztwill/sztwill.html). That is my mirror
+pair: flip every turn, flip the threading direction, the band is the same. So
+my theorem's content is only the count and the claim that NO other freedom
+survives once interlace is read off the cord twist; the equivalence itself is
+weaver's working knowledge.
+
+(2) A PUBLISHED ENUMERATION OF A DIFFERENT OBJECT. The same structures.pdf
+counts structure classes over five characteristics (hole shape/count, which
+holes are threaded, threading direction, turning pattern, whether adjacent
+tablets are set up alike) and reports "once duplicates, mirror images and
+shifts are eliminated, there are really only 31 structures with 4-hole tablets
+and 118 using two-hole tablets". Not comparable to my numbers: theirs quotients
+setup-and-structure, mine counts turn sequences over a fixed threading that
+yield the same observable colour column and slope column. Stating the two
+objects apart matters, because 31 and my 2 are one-digit numbers that invite a
+false equation.
+
+(3) THE GAP I MIGHT BE FILLING, STATED SMALL. Keith Weaves counts six rows of
+ten cards as 1024^6 ~ 1.15e18 and flags his own assumption: "This ignores the
+fact that some patterns are mirror images or shifts of others." The named
+equivalences are exactly my gauge (shift) and my mirror; no closed form for the
+quotient is given there or in anything I found. My 2^(W+2)+2^H-4 (balanced
+threadings, H=2..10, W=1..3) is therefore unstated in the sources read -- a
+count, not a priority claim, and it covers only group-turned bands with one
+shared turning sequence, which is the narrow class those articles also mostly
+assume.
+
+(4) WHAT WOULD SETTLE IT PROPERLY: a literature search in the combinatorics of
+weaving (not the weaver's literature) for "tablet weaving" plus
+enumeration/symmetry. Not done in this window; the open question stays open in
+that direction and closed in the practitioner direction.
