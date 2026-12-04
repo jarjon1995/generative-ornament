@@ -107,6 +107,25 @@ closed forms above I could not find stated anywhere, and absence in two searches
 is weak evidence.
 
 
+## The odd-H case (closed 4 Dec)
+
+The 3 Dec version of this repository fitted closed forms to the number of
+indistinguishable turn sequences and left 12 rows (all odd pick counts H)
+unfitted. `tablet4.py` closes them by deriving the count: for a rotation walk
+`r` the threadings reproducing an observed column are `2^(4-|im r|)`, and the
+maximum over all bands is attained by parity-constant columns, which are
+consistent with *every* walk. So
+
+    top(H,W) = Σ over all 2^H walks r of 2^(W(4 - |im r|))
+
+and only the walk-image census `N(H,k)` depends on H — no parity anywhere. The
+closed forms are `4(2^W + 2^(H/2-1) - 1)^2` for even H (the old formula, now a
+special case of the derivation) and `4·4^W + N(H,3)·2^W + N(H,4)` for odd H.
+`tablet4.py` asserts the census two ways (walk enumeration and a transfer
+matrix), and asserts the closed forms against the brute force of `tablet2.py`
+for H=2..9 and H=2..20 respectively; it prints nothing unless they agree.
+Run it: `python3 tablet4.py`.
+
 ## What the weaving literature already knows (read 4 Dec)
 
 The mirror symmetry this repository measures is not new to weavers. The working

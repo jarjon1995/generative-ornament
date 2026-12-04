@@ -193,3 +193,62 @@ assume.
 weaving (not the weaver's literature) for "tablet weaving" plus
 enumeration/symmetry. Not done in this window; the open question stays open in
 that direction and closed in the practitioner direction.
+
+## Sixth pass (4 Dec): the odd-H gap closed, and both tops derived rather than fitted
+
+`tablet4.py`. The open question from 3 Dec — *"no closed form for unrestricted
+threadings at odd H: 12 of 54 rows, all odd H"* — is closed, and the closure came
+from deriving the counting instead of extrapolating the even formula.
+
+**One line of derivation.** For a fixed running-rotation walk `r = (r_1..r_H)` in
+Z4 (a ±1 walk from r_0 = 0) and a fixed observed colour column `c`, the number of
+threadings `t ∈ {0,1}^4` with `t ∘ r = c` is `2^(4 - |im r|)` if `r` is consistent
+with `c` (`r_p = r_q ⇒ c_p = c_q`), else 0: `t` is pinned on the walk's image and
+free elsewhere. So a band `(c_1..c_W)` has
+
+    N(c_1..c_W) = Σ_{r consistent with every c_i} 2^(W(4 - |im r|)),
+
+all terms equal and positive. Upper bound: sum over **all** 2^H walks. That bound
+is attained, because `r_p = r_q` forces `q - p` even, so a column constant on odd
+picks and constant on even picks is consistent with every walk. Hence
+
+    top(H,W) = Σ over all 2^H walks r of 2^(W(4 - |im r|))        (*)
+
+and the whole dependence on H lives in the walk-image census
+`N(H,k) = #{r : |im r| = k}`. **There is no parity of H in (*) at all** — which
+means the even-only square in `tablet2.py` was an artefact of how I parametrised
+it, not a property of the model. My suspected cause (alternating threadings
+maximising on complementary path sets) was the wrong shape of question.
+
+**Census, checked two ways** (direct enumeration of 2^H walks vs a transfer
+matrix on (position, visited-set) states, no walk enumeration; equal for H=2..16):
+
+    N(H,1) = 0 for every H ≥ 2      (a ±1 walk cannot stay put)
+    N(H,2) = 4 for every H ≥ 2      (only the two 2-cycles, from each start)
+    even H:  N(H,4) = 4(2^(H/2-1) - 1)^2,   N(H,3) = 8(2^(H/2-1) - 1)
+    odd  H:  N(H,4) = 4(2^((H-1)/2)-1)(2^((H-3)/2)-1),  N(H,3) = 2^H - 4 - N(H,4)
+
+so the sum of the census is 2^H identically, and (*) gives closed forms
+
+    even H:  top = 4 (2^W + 2^(H/2-1) - 1)^2      ← reproduces the old even form
+    odd  H:  top = 4·4^W + N(H,3)·2^W + N(H,4)
+
+Measured now, not carried over: (*) equals `tablet2.joint()`'s brute-force maximum
+on every row H=2..9, W=1..3 (0 mismatches), including the 12 odd-H rows that had
+no closed form; and the closed forms equal (*) for H=2..20, W ∈ {1,2,3,4,5,8}
+(0 mismatches). Sample unrestricted tops at W=2: H=2..9 → 64, 80, 100, 140, 196,
+308, 484, 836. `tablet4.py` now runs these as **selftests that refuse the file**
+(`selftests()` runs before the report), which is the habit from
+`investiture-winsets`: assert first, print second.
+
+**The balanced 2-dark/2-light top is now derived too**, not just fitted:
+per-card count for a consistent walk is `C(4-k, 2-s)` with `k = |im r|` and
+`s` = number of ones of `c` on the image, so the per-card maximum is 2 at `k=2`
+and 1 at `k ≥ 3`, giving `top = 4·2^W + (2^H - 4) = 2^(W+2) + 2^H - 4` — exactly
+the form `tablet2.py` measured. Brute force agrees (0 mismatches, H=2..9, W=1..4).
+
+**What survives and what does not.** The joint top remains *additive over walks*,
+never a product across cards (Q2 of `tablet2.py`), and `minN = 4` on every row,
+so the negative result — no band of colour pins the turning path — is untouched.
+What changed is only that the count of indistinguishable turn sequences at the
+top is now a formula for every H, not a fitted pattern with holes.
