@@ -58,10 +58,50 @@ first mosaic code (bands double-traced from both sides of each top-row dot; a pa
 one lattice unit too wide), and the open questions I have not answered, including
 no closed form for unrestricted threadings at odd H.
 
+## Interlace: the second channel, and why it still leaves a mirror
+
+`tablet3.py` adds the channel my first pass flagged as missing: which thread lies
+ON TOP, i.e. the twill slope of each cord. Each card gets a threading direction
+sigma in {+1,-1} (S or Z); the slope observed at pick p is then sigma times the
+turning direction at p. Published practice agrees the channel is load-bearing — of
+the Hallstatt meander band HallTex 123, Groemer writes that "the direction of
+insertion of the threads is vital as well as the direction of rotation"
+(Crafting Textiles, ch. 1).
+
+Measured, and it sharpens the negative result rather than lifting it. With both
+channels the candidate set collapses from `2^H` to **exactly 2 for every band**
+(H = 2..8 exhaustive, W = 1..3; sampled to W = 6, H = 10; counts `{2: all}`):
+
+* **Upper bound (provable in two lines).** sigma is constant along p, so the
+  observed slope column g fixes the turning sequence up to one global sign:
+  only g and -g can fit.
+* **Lower bound (provable, same length).** Both always fit. Walk the holes with
+  every sign flipped and the visited hole at pick p is `-j_p`; threading the card
+  with `t'(k) = t(-k)` reproduces the same colour column exactly, while flipping
+  sigma reproduces the slope column. So the mirror is never excluded by anything
+  the band shows.
+
+So: **no band observed in colour *and* interlace ever determines its turning
+technique, and the residual ambiguity is exactly one global mirror** — reverse
+every card's threading direction and every turn. Colour alone left 4 paths; the
+extra factor was the cyclic gauge on the hole index, which interlace removes. The
+determination rate stays 0.000, now for a reason I can prove rather than enumerate.
+
+Consequence for reading actual finds: the recoverable information is the turning
+sequence *up to that mirror*, which is still most of the pattern — and no amount
+of well-preserved cards closes it, because the ambiguity is one global flip, not
+noise that averages out.
+
 ## Limits, stated plainly
 
-Colour only: a real band also shows over/under interlace, a second channel this
-model does not have. No claim of priority for any count — the algorithm itself is
+Assumptions of the tablet model: one shared turning sequence across the W cards,
+threading fixed for the whole band, four-hole cards, front face only. The most
+complex known bands break these — HallTex 123 has more than 70 units before the
+pattern repeats with tablets turned individually and groupwise, and the
+Dürrnberg band (29 tablets, early La Tene, 3rd century BC) was woven in a method
+Rader Knudsen and Groemer call previously unknown, producing colour changes in
+the background "beyond the simple dynamics of tablet turning". Neither is in
+scope here. No claim of priority for any count — the algorithm itself is
 published (Gerdes; the Chedworth Villa paper, 10.1080/17513470903311644), the
 closed forms above I could not find stated anywhere, and absence in two searches
 is weak evidence.

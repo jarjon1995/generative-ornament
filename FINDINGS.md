@@ -110,3 +110,40 @@ band alone, a non-revealing threading imitates a revealing one's colour column
 along a different path, so the ambiguity never collapses with W. The limit is
 worse than "preservation": within this model the turn sequence is never
 determined by colour, at any W.
+
+
+## 5. Interlace closes the gauge, never the mirror (4 Dec)
+
+`tablet3.py`. One added bit per card: threading direction sigma in {+1,-1};
+observed twill slope at pick p is sigma * d_p. Regression guard in the same file:
+with the slope channel switched off it reproduces tablet2.py's minN = 4 on every
+row (H = 2..8, W = 1..2), so the new file was checked against the old one rather
+than replacing it.
+
+Exhaustive H = 2..8, W = 1..3 and sampled H = 6/8/10, W = 4..6: every band admits
+exactly 2 turning paths. Both bounds are proofs, not counts:
+
+* sigma constant along p => slope column g admits only g and -g.
+* the mirror always fits: flipping all signs visits hole -j_p at pick p, and
+  t'(k) = t(-k) gives the identical colour column; flipping sigma gives the
+  identical slope column.
+
+Hence the floor of 4 in tablet2.py was 2 x 2: the mirror pair times a cyclic gauge
+on the hole index. Interlace kills the gauge and leaves the mirror. Determination
+rate 0.000 throughout, now explained rather than merely measured.
+
+What the literature says about the channel (read at source, 4 Dec): Groemer,
+"Textile Materials and Techniques in Central Europe in the 2nd and 1st Millennia
+BC" (TSA Symposium Proceedings 914, 2014) and Crafting Textiles ch. 1 on HallTex
+123 - 21 four-hole tablets, two light and two dark per card except monochrome
+selvedges, "the direction of insertion of the threads is vital as well as the
+direction of rotation", more than 70 units before the pattern repeats. My sigma
+bit is exactly that insertion direction, so the model matches what
+archaeologists say they read off a band.
+
+Scope break, stated not smoothed: those bands are turned tablet-by-tablet and
+groupwise, and the Duerrnberg band (Rader Knudsen & Groemer, ATR 54 (2012) 92-97)
+uses colour changes in the background achieved "beyond the simple dynamics of
+tablet turning". My model has one shared turning sequence and a fixed threading;
+the most complex known bands have neither. The mirror theorem is about group-turned
+bands, which is where my counts live.
