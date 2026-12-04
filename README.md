@@ -143,3 +143,16 @@ The same source enumerates a different object: 31 structures for four-hole
 tablets "once duplicates, mirror images and shifts are eliminated". Those 31
 are setup-and-structure classes; my factor of 2 is over turn sequences with a
 fixed threading. They are not the same count and should not be compared.
+There is also a mathematical literature, and it asks the opposite question.
+Joshua Holden states that tablet weaving was "first studied mathematically by
+the author" (Bridges 2021, pp. 165-172; the earlier note is Bridges 2020,
+pp. 419-422). Both papers are *generators*: an Ehrenfest mean-reverting Markov
+chain on the twist accumulated in each card, used to sample designs whose twist
+is balanced. That direction is forward -- given a rule, produce patterns. This
+repository asks the reverse one -- given an observed band, what does it fix? A
+generator's statistics say nothing about determination, so the nearest published
+neighbour neither competes with nor covers the counts above. The only counting
+statement I have found outside the mathematical literature is a weaver's
+arithmetic (6 rows x 10 cards = 1024^6, with its own author noting that mirrors
+and shifts are ignored); no closed form for the quotient appears in anything
+reachable.
